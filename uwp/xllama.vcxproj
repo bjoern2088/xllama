@@ -300,6 +300,15 @@
     </None>
   </ItemGroup>
 
+  <!-- Bundled big model (jarvis-bigmodel): 8B MoE GGUF, loaded in place from
+       InstalledPath by resolve_model_path (too large for the LocalState cap). -->
+  <ItemGroup>
+    <None Include="models\lfm25-8b-a1b\LFM2.5-8B-A1B-UD-IQ3_S.gguf">
+      <DeploymentContent>true</DeploymentContent>
+      <TargetPath>models\lfm25-8b-a1b\LFM2.5-8B-A1B-UD-IQ3_S.gguf</TargetPath>
+    </None>
+  </ItemGroup>
+
   <!-- llama.cpp CPU backend (llamacpp variant only). ggml-uwp.vcxproj is not a
        solution member, so the solution's project-configuration mapping does not
        cover it — without SetConfiguration/SetPlatform the reference builds as
