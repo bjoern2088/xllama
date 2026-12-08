@@ -128,6 +128,16 @@ runs:
         rm -f "$TRIVIAL_OUT"
         FXC="$FXC" bash scripts/compile-gpugemv-shader.sh mmv_q4_0 mmv_q4_k mmv_q6_k get_rows_q6_k
 
+    - name: Download bundled big model (lfm25-8b-a1b)
+      shell: bash
+      run: |
+        set -euo pipefail
+        dest="uwp/models/lfm25-8b-a1b"
+        mkdir -p "$dest"
+        curl -fL --retry 3 -o "$dest/LFM2.5-8B-A1B-UD-IQ3_S.gguf" \
+          "https://huggingface.co/unsloth/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-UD-IQ3_S.gguf"
+        echo "4a3c682957fa64e4361f651d6a157caaf8f2447bff64167eee0d258c0c937ef4  $dest/LFM2.5-8B-A1B-UD-IQ3_S.gguf" | sha256sum -c -
+
     - name: Build UWP package
       shell: pwsh
       run: |
