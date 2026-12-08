@@ -35,10 +35,6 @@ jobs:
           - variant: unified
             patched: true
             artifact: xllama-appx
-          # Bench-only lane: llama.cpp CPU A/B (not for pad chat shipping).
-          - variant: llamacpp
-            patched: false
-            artifact: xllama-appx-llamacpp
     steps:
       - uses: actions/checkout@v7
         with:
