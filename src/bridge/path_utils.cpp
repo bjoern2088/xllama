@@ -132,6 +132,24 @@ std::string resolve_model_path(const std::string& filename) {
             wfn.pop_back();
         installed_dir += wfn; // InstalledPath\models\<name>
 
+        // Bundled GGUF: load in place from InstalledPath (readable by the app)
+        // instead of copying to the size-capped LocalState. GGUF weights are
+        // read into the heap (no mmap), so an in-place read works and avoids the
+        // ~2.5 GB Q:\ LocalState ceiling for large (>LocalState) models.
+        if (dir_contains_any_gguf(installed_dir)) {
+            int nsz = WideCharToMultiByte(CP_UTF8, 0, installed_dir.c_str(), -1,
+                                          nullptr, 0, nullptr, nullptr);
+            if (nsz > 0) {
+                std::string inst_utf8(static_cast<size_t>(nsz), '\0');
+                WideCharToMultiByte(CP_UTF8, 0, installed_dir.c_str(), -1,
+                                    inst_utf8.data(), nsz, nullptr, nullptr);
+                if (!inst_utf8.empty() && inst_utf8.back() == '\0')
+                    inst_utf8.pop_back();
+                log_output("[xllama] loading bundled GGUF in place from InstalledPath\n");
+                return inst_utf8;
+            }
+        }
+
         // Verify bundle exists — only for legacy ORT GenAI bundles (genai_config.json).
         // GGUF catalogue entries are never bundled this way; they come via download.
         DWORD a = GetFileAttributesW((installed_dir + L"\\genai_config.json").c_str());
