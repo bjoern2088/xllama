@@ -134,9 +134,9 @@ runs:
         set -euo pipefail
         dest="uwp/models/qwen3-4b"
         mkdir -p "$dest"
-        curl -fL --retry 3 -o "$dest/Qwen3-4B-Q4_K_M.gguf" \
-          "https://huggingface.co/bartowski/Qwen_Qwen3-4B-GGUF/resolve/main/Qwen_Qwen3-4B-Q4_K_M.gguf"
-        ls -la "$dest/Qwen3-4B-Q4_K_M.gguf"
+        curl -fL --retry 3 -o "$dest/Qwen3-4B-Q4_0.gguf" \
+          "https://huggingface.co/bartowski/Qwen_Qwen3-4B-GGUF/resolve/main/Qwen_Qwen3-4B-Q4_0.gguf"
+        ls -la "$dest/Qwen3-4B-Q4_0.gguf"
 
     - name: Build UWP package
       shell: pwsh
