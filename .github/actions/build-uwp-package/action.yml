@@ -138,6 +138,16 @@ runs:
           "https://huggingface.co/bartowski/Qwen_Qwen3-4B-GGUF/resolve/main/Qwen_Qwen3-4B-Q4_0.gguf"
         ls -la "$dest/Qwen3-4B-Q4_0.gguf"
 
+    - name: Download bundled model (qwen25-7b)
+      shell: bash
+      run: |
+        set -euo pipefail
+        dest="uwp/models/qwen25-7b"
+        mkdir -p "$dest"
+        curl -fL --retry 3 -o "$dest/Qwen2.5-7B-Instruct-Q4_0.gguf" \
+          "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_0.gguf"
+        ls -la "$dest/Qwen2.5-7B-Instruct-Q4_0.gguf"
+
     - name: Build UWP package
       shell: pwsh
       run: |
