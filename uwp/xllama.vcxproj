@@ -300,12 +300,12 @@
     </None>
   </ItemGroup>
 
-  <!-- Bundled big model (jarvis-bigmodel): 8B MoE GGUF, loaded in place from
-       InstalledPath by resolve_model_path (too large for the LocalState cap). -->
+  <!-- Bundled model (jarvis-bigmodel): Qwen3-4B Q4_K_M GGUF, loaded in place
+       from InstalledPath by resolve_model_path; runs fully on the D3D12 GPU. -->
   <ItemGroup>
-    <None Include="models\lfm25-8b-a1b\LFM2.5-8B-A1B-UD-IQ3_S.gguf">
+    <None Include="models\qwen3-4b\Qwen3-4B-Q4_K_M.gguf">
       <DeploymentContent>true</DeploymentContent>
-      <TargetPath>models\lfm25-8b-a1b\LFM2.5-8B-A1B-UD-IQ3_S.gguf</TargetPath>
+      <TargetPath>models\qwen3-4b\Qwen3-4B-Q4_K_M.gguf</TargetPath>
     </None>
   </ItemGroup>
 
