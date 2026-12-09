@@ -307,6 +307,10 @@
       <DeploymentContent>true</DeploymentContent>
       <TargetPath>models\qwen3-4b\Qwen3-4B-Q4_0.gguf</TargetPath>
     </None>
+    <None Include="models\qwen25-7b\Qwen2.5-7B-Instruct-Q4_0.gguf">
+      <DeploymentContent>true</DeploymentContent>
+      <TargetPath>models\qwen25-7b\Qwen2.5-7B-Instruct-Q4_0.gguf</TargetPath>
+    </None>
   </ItemGroup>
 
   <!-- llama.cpp CPU backend (llamacpp variant only). ggml-uwp.vcxproj is not a
